@@ -19,8 +19,8 @@ def build_note() -> str:
     note = f"{OPENING} — {PUNCHLINE}."
     if not 1 <= len(note) <= 140:
         raise ValueError(f"note must be 1-140 characters, got {len(note)}")
-    if "\n" in note:
-        raise ValueError("note must be a single line")
+    if "\n" in note or note != note.strip():
+        raise ValueError("note must be one trimmed line, readable at a glance")
     return note
 
 
